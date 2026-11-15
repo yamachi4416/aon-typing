@@ -68,10 +68,10 @@ const infoScale = computed(() => {
     $diff: ($index - 1) * 0.1em;
 
     &[data-scale='#{$scale}'] {
-      font-size: 1.5em - $diff;
+      font-size: #{1.5em - $diff};
 
       &[data-type='english'] {
-        font-size: 1.6em - $diff;
+        font-size: #{1.6em - $diff};
       }
     }
   }
