@@ -19,7 +19,7 @@ const {
   showFooter?: boolean
 }>()
 
-const { name, copyright } = useSiteConfig()
+const { name = '', copyright } = useSiteConfig()
 </script>
 
 <style lang="scss" module>

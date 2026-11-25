@@ -7,7 +7,7 @@ export default {
     'test/**/setup.ts',
   ],
   ignoreDependencies: [
-    'nitropack',
+    '@nuxt/devtools',
     'vue-tsc',
   ],
 } satisfies KnipConfig
