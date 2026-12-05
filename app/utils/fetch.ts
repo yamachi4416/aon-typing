@@ -1,14 +1,3 @@
-import type { FetchResult, TypedFetchRequest } from '#app'
-
-export async function fetchWithCache<
-  K extends Extract<TypedFetchRequest, string>,
-  R extends FetchResult<K, 'get'> = FetchResult<K, 'get'>,
-  T = R,
->(...args: Parameters<typeof useFetchCache<K, R, T>>) {
-  const { fetch } = useFetchCache(...args)
-  return await fetch()
-}
-
 export function createNotFoundError() {
   return createError({
     status: 404,
