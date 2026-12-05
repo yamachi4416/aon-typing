@@ -131,8 +131,7 @@ describe('reactive', () => {
       it('delete', () => {
         const value = getRef()
         const proxy = toReactive(value)
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        delete (proxy as any).name
+        expect(Reflect.deleteProperty(proxy, 'name')).toBe(true)
         expect(Object.keys(proxy)).not.contain('name')
       })
 
@@ -140,8 +139,7 @@ describe('reactive', () => {
         const value = getRef()
         value.value = null!
         const proxy = toReactive(value)
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        delete (proxy as any).name
+        Reflect.deleteProperty(proxy, 'name')
         expect(Object.keys(proxy)).not.contain('name')
       })
     })

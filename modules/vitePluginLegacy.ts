@@ -23,8 +23,7 @@ export default defineNuxtModule<Options>({
         )
       }
 
-      // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
-      entries.forEach(([key]) => delete manifest[key])
+      entries.forEach(([key]) => Reflect.deleteProperty(manifest, key))
       Object.assign(manifest, Object.fromEntries([targetEntry, ...entries]))
     })
   },
