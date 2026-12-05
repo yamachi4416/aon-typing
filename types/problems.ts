@@ -1,4 +1,4 @@
-type ProblemType = 'japanese' | 'english'
+export type ProblemType = 'japanese' | 'english'
 
 export interface ProblemItemTag {
   id: string
