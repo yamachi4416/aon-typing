@@ -87,8 +87,7 @@ defineEmits<{
 }>()
 
 const uid = useId()
-const vnodeProps = computed(() => getCurrentInstance()?.vnode?.props)
-const hasOnTag = computed(() => !!vnodeProps.value?.onTag)
+const hasOnTag = !!getCurrentInstance()!.vnode?.props?.onTag
 const { getCorporation } = useRailways()
 const railway = computed(() => getCorporation(detail.optional?.coCd?.[0]))
 </script>

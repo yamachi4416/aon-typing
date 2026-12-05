@@ -27,12 +27,12 @@
     background-position: top 0 left 50dvw;
     background-size: auto 100%;
 
-    @media (height <= 450px) {
-      height: 500px;
-    }
-
     @media (height <= 650px) {
       height: 700px;
+    }
+
+    @media (height <= 450px) {
+      height: 500px;
     }
   }
 }

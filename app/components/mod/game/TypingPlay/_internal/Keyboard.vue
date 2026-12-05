@@ -1,6 +1,5 @@
 <template>
   <ModKbdTypingKeyboard
-    :style="$style.keyboard"
     :keys
     :char
     @click="onClick"
@@ -26,9 +25,3 @@ function onClick(char: string) {
   window.dispatchEvent(new TypingEvent({ char }))
 }
 </script>
-
-<style lang="scss" module>
-.keyboard {
-  width: 98%;
-}
-</style>

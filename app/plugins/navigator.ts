@@ -9,16 +9,6 @@ function newNavigator() {
     return `/static/${path}/${filename}`
   }
 
-  function replaceQuery(query: Record<string, string | string[]>, keep = true) {
-    const repQuery = Object.fromEntries(
-      Object.entries(
-        keep ? { ...useRoute().query, ...query } : { ...query },
-      ).filter(([_, val]) => val),
-    )
-    const to = router.resolve({ query: repQuery }, router.currentRoute.value)
-    router.options.history.replace(to.fullPath)
-  }
-
   async function indexProblemDetail({ id }: { id: string }) {
     await navigateTo({
       name: 'index-problems-id',
@@ -87,8 +77,7 @@ function newNavigator() {
 
     await useLoading().wrapLoading(async () => {
       try {
-        const res = await fetch(href)
-        const url = URL.createObjectURL(await res.blob())
+        const url = URL.createObjectURL(await $fetch(href, { responseType: 'blob' }))
 
         const unwatch = useRouter().afterEach(() => {
           unwatch()
@@ -117,7 +106,6 @@ function newNavigator() {
     path,
     enable,
     staticPath,
-    replaceQuery,
     indexProblemDetail,
     indexRailwayCorporation,
     indexTagDetail,

@@ -44,7 +44,7 @@ async function animate(forward = true) {
     },
   )
   animation.play()
-  await animation.finished
+  await animation.finished.catch(() => {})
 }
 
 async function open(anim = true) {
