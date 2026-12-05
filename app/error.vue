@@ -6,7 +6,7 @@
           <Title>{{ title }} | {{ site.name }}</Title>
           <Meta name="robots" content="noindex" />
         </Head>
-        <Body class="scrol-y" />
+        <Body class="scroll-y" />
       </template>
     </ModError>
   </NuxtLayout>
