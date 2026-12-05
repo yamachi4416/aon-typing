@@ -7,12 +7,12 @@ import { createGzip } from 'node:zlib'
 
 type Logger = Pick<Console, 'info' | 'error'>
 
-interface Hanlder {
+interface Handler {
   match: (url: URL, req: IncomingMessage) => boolean
   handle: (url: URL, req: IncomingMessage, res: ServerResponse) => Promise<void>
 }
 
-function defineHandler(handler: Hanlder) {
+function defineHandler(handler: Handler) {
   return handler
 }
 
