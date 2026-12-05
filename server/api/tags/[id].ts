@@ -1,9 +1,9 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { defineEventHandler, getRouterParam, setResponseStatus, useRuntimeConfig } from 'nuxt/server'
+import { defineHandler, getRouterParam, setResponseStatus, useRuntimeConfig } from 'nuxt/server'
 import type { TagInfo } from '~~/types/problems'
 
-export default defineEventHandler(async (event) => {
+export default defineHandler(async (event) => {
   try {
     const id = getRouterParam(event, 'id')?.split('.')[0]
     const { apiDir } = useRuntimeConfig()

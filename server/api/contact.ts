@@ -1,6 +1,6 @@
-import { defineEventHandler, readBody, setResponseStatus } from 'nuxt/server'
+import { defineHandler, readBody, setResponseStatus } from 'nuxt/server'
 
-export default defineEventHandler(async (event) => {
+export default defineHandler(async (event) => {
   const body = await readBody<{ name: string }>(event)
   console.log(body)
   await new Promise((resolve) => setTimeout(resolve, 1000))

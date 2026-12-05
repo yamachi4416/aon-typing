@@ -1,4 +1,4 @@
-import { defineEventHandler } from 'nuxt/server'
+import { defineHandler } from 'nuxt/server'
 import data from '~/assets/api/railway/corporations.json'
 
 const corporations = data
@@ -8,6 +8,6 @@ const corporations = data
     name,
   }))
 
-export default defineEventHandler(() => {
+export default defineHandler(() => {
   return corporations
 })

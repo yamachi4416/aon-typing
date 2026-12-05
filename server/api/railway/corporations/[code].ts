@@ -1,4 +1,4 @@
-import { defineEventHandler, getRouterParam, setResponseStatus } from 'nuxt/server'
+import { defineHandler, getRouterParam, setResponseStatus } from 'nuxt/server'
 import data from '~/assets/api/railway/corporations.json'
 
 const corporations = new Map(
@@ -14,7 +14,7 @@ const corporations = new Map(
     .map((co) => [co.code, co]),
 )
 
-export default defineEventHandler((event) => {
+export default defineHandler((event) => {
   const code = getRouterParam(event, 'code')?.split('.')[0]
   if (code && corporations.has(code)) {
     return corporations.get(code)

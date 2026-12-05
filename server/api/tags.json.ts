@@ -1,7 +1,7 @@
-import { defineEventHandler } from 'nuxt/server'
+import { defineHandler } from 'nuxt/server'
 import data from '~/assets/api/tags.json'
 import type { ProblemTagSummary } from '~~/types/problems'
 
-export default defineEventHandler(() => {
+export default defineHandler(() => {
   return data as Record<string, Omit<ProblemTagSummary, 'name'>>
 })
