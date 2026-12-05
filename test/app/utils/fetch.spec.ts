@@ -67,7 +67,7 @@ describe('fetchWithCache', () => {
     registerEndpoint('/404', () => new Response(null, { status: 404 }))
     await expect(fetchWithCache({ path: '/404' })).rejects.toMatchObject({
       fatal: true,
-      statusCode: 404,
+      status: 404,
     })
   })
 
@@ -75,7 +75,7 @@ describe('fetchWithCache', () => {
     registerEndpoint('/null', () => null)
     await expect(fetchWithCache({ path: '/null' })).rejects.toMatchObject({
       fatal: true,
-      statusCode: 404,
+      status: 404,
     })
   })
 })

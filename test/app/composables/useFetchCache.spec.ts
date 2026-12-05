@@ -96,7 +96,7 @@ describe('useFetchCache', () => {
 
     await expect(fetch).rejects.toMatchObject({
       fatal: true,
-      statusCode: 404,
+      status: 404,
     })
   })
 
@@ -107,7 +107,7 @@ describe('useFetchCache', () => {
 
     await expect(fetch).rejects.toMatchObject({
       fatal: true,
-      statusCode: 404,
+      status: 404,
     })
   })
 })

@@ -30,7 +30,7 @@
 const { error } = defineProps<{
   error: {
     message: string
-    statusCode?: number
+    status?: number
   }
 }>()
 
@@ -50,7 +50,7 @@ const desc = computed(() => {
   }
 
   if (
-    error.statusCode === 404
+    error.status === 404
     || /^(404|Page) Not Found/i.test(error.message)
   ) {
     return 'notfound'
