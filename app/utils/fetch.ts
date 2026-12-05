@@ -1,8 +1,8 @@
-import type { NitroFetchRequest, TypedInternalResponse } from 'nitropack'
+import type { FetchResult, TypedFetchRequest } from '#app'
 
 export async function fetchWithCache<
-  K extends NitroFetchRequest,
-  R extends TypedInternalResponse<K, unknown, 'get'>,
+  K extends Extract<TypedFetchRequest, string>,
+  R extends FetchResult<K, 'get'> = FetchResult<K, 'get'>,
   T = R,
 >(...args: Parameters<typeof useFetchCache<K, R, T>>) {
   const { fetch } = useFetchCache(...args)

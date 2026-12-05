@@ -1,8 +1,8 @@
-import type { NitroFetchRequest, TypedInternalResponse } from 'nitropack'
+import type { FetchResult, TypedFetchRequest } from '#app'
 
 export function useFetchCache<
-  K extends NitroFetchRequest,
-  R extends TypedInternalResponse<K, unknown, 'get'>,
+  K extends Extract<TypedFetchRequest, string>,
+  R extends FetchResult<K, 'get'> = FetchResult<K, 'get'>,
   T = R,
 >({
   path,
@@ -13,7 +13,7 @@ export function useFetchCache<
   key?: string
   transform?: (data: R | undefined) => T
 }) {
-  const cacheKey = key ?? (path as string)
+  const cacheKey = key ?? path
   const cache = useState<R>(cacheKey)
   const value = computed(() => transform(cache.value))
 
