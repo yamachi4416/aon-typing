@@ -106,4 +106,18 @@ describe('useRandomSelect', () => {
     expect(value.value).toBe(4)
     expect(changes).toEqual([4])
   })
+
+  it('残り候補が現在のvalueと一致した場合も再シャッフルして選択する', () => {
+    const { value, changes } = createValue(1)
+    const values = ref([1, 2])
+    const { select } = useRandomSelect(value, values)
+
+    expect(select()).toBe(2)
+
+    value.value = 1
+
+    expect(select()).toBe(2)
+    expect(value.value).toBe(2)
+    expect(changes).toEqual([2, 1, 2])
+  })
 })

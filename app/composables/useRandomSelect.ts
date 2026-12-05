@@ -4,36 +4,44 @@ export function useRandomSelect<T>(
   value: Ref<T>,
   values: MaybeRefOrGetter<ReadonlyArray<T>>,
 ) {
-  const shuffles = shallowRef(new Set<T>())
+  let shuffles = new Set<T>()
 
   function updateShuffles() {
     const newValues = new Set(shuffle(toValue(values)))
-    if (value.value !== undefined) {
-      newValues.delete(value.value)
+    if (newValues.delete(value.value)) {
       newValues.add(value.value)
     }
-    shuffles.value = newValues
-    return shuffles.value
+    shuffles = newValues
   }
 
-  function getShuffles() {
-    return shuffles.value.size > 0 ? shuffles.value : updateShuffles()
+  function getShuffles(update: boolean = false) {
+    if (update) {
+      updateShuffles()
+    }
+    return shuffles
   }
 
-  function select() {
-    if (toValue(values).length === 0) return
-
-    const shuffles = getShuffles()
-    for (const next of shuffles) {
+  function pickShuffled(update: boolean = false) {
+    for (const next of getShuffles(update)) {
       if (next !== value.value) {
         shuffles.delete(next)
-        value.value = next
         return next
       }
     }
+    if (!update) {
+      return pickShuffled(true)
+    }
   }
 
-  watch(() => toValue(values), updateShuffles)
+  function select() {
+    const next = pickShuffled()
+    if (next !== undefined) {
+      value.value = next
+    }
+    return next
+  }
+
+  watch(() => toValue(values), () => shuffles.clear())
 
   return {
     select,
