@@ -19,8 +19,10 @@ export function useFlashing<S, V>({
   const unwatch = watch(watchSource, async (source) => {
     abort()
     flash.value = valueGetter(source)
-    if (flash.value !== defaultValue) {
-      await wait(timeout, { abortManager })
+    if (
+      flash.value !== defaultValue
+      && await wait(timeout, { abortManager }) === 0
+    ) {
       flash.value = defaultValue
     }
   })
@@ -28,12 +30,15 @@ export function useFlashing<S, V>({
   function abort() {
     abortManager.abort()
     abortManager.reset()
+    flash.value = defaultValue
   }
 
   function stop() {
     unwatch()
     abort()
   }
+
+  onScopeDispose(stop, true)
 
   return {
     flash: computed(() => flash.value ?? defaultValue),
