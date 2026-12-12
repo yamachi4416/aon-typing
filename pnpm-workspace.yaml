@@ -9,6 +9,7 @@ shellEmulator: true
 minimumReleaseAgeExclude:
   - nuxt
   - '@nuxt/*'
+  - 'vue-router@5.7.1'
 minimumReleaseAgeExcludePrune: true
 permissions:
   '@nuxtjs/seo':
