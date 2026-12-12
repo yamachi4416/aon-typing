@@ -6,39 +6,6 @@ import tags from './app/assets/api/tags.json'
 
 const resolver = createResolver(import.meta.url)
 
-const routes: ReadonlyArray<string> = [
-  '/robots.txt',
-  '/sitemap.xml',
-  '/problems',
-  '/problems/news',
-  '/game',
-  '/game/play',
-  '/game/menu',
-  '/about',
-  '/policy',
-  '/contact',
-  '/contents/keymap',
-  ...problems.flatMap(({ id }) => [
-    `/problems/${id}`,
-    `/api/problems/${id}.json`,
-  ]),
-  ...Object.values(tags).flatMap(({ id }) => [
-    `/problems/tags/${id}`,
-    `/api/tags/${id}.json`,
-  ]),
-  ...corporations.map(({ code }) => code.padStart(4, '0')).flatMap(
-    (code) => [
-      `/railway/corporations/${code}`,
-      `/api/railway/corporations/${code}.json`,
-    ],
-  ),
-  '/api/problems.json',
-  '/api/problems/news.json',
-  '/api/problems/news/all.json',
-  '/api/tags.json',
-  '/api/railway/corporations.json',
-].toSorted((a, b) => a.localeCompare(b))
-
 export default defineNuxtConfig({
   modules: [
     '@nuxtjs/seo',
@@ -90,7 +57,26 @@ export default defineNuxtConfig({
   nitro: {
     minify: true,
     prerender: {
-      routes: [...routes, '/404.html'],
+      routes: [
+        '/api/problems.json',
+        ...problems.flatMap(({ id }) => [
+          `/problems/${id}`,
+          `/api/problems/${id}.json`,
+        ]),
+        '/api/problems/news.json',
+        '/api/problems/news/all.json',
+        '/api/tags.json',
+        ...Object.values(tags).flatMap(({ id }) => [
+          `/problems/tags/${id}`,
+          `/api/tags/${id}.json`,
+        ]),
+        '/api/railway/corporations.json',
+        ...corporations.map(({ code }) => code.padStart(4, '0')).flatMap((code) => [
+          `/railway/corporations/${code}`,
+          `/api/railway/corporations/${code}.json`,
+        ]),
+        '/404.html',
+      ],
     },
   },
   vite: {
@@ -130,6 +116,6 @@ export default defineNuxtConfig({
     zeroRuntime: true,
     credits: false,
     xsl: false,
-    include: [...routes],
+    exclude: ['/404.html'],
   },
 })
