@@ -19,3 +19,4 @@ minimumReleaseAgeExclude:
   - '@nuxt/*'
   - 'vue-router@5.7.1'
 minimumReleaseAgeExcludePrune: true
+trustPolicy: no-downgrade
