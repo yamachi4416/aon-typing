@@ -1,16 +1,21 @@
-allowBuilds:
-  '@parcel/watcher': false
-  core-js: false
-  esbuild: false
-  unrs-resolver: false
-  sharp: false
-  vue-demi: false
+permissions:
+  '@nuxtjs/seo':
+    skills: false
+  '@parcel/watcher':
+    build: false
+  core-js:
+    build: false
+  esbuild:
+    build: false
+  unrs-resolver:
+    build: false
+  sharp:
+    build: false
+  vue-demi:
+    build: false
 shellEmulator: true
 minimumReleaseAgeExclude:
   - nuxt
   - '@nuxt/*'
   - 'vue-router@5.7.1'
 minimumReleaseAgeExcludePrune: true
-permissions:
-  '@nuxtjs/seo':
-    skills: false
